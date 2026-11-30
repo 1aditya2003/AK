@@ -169,111 +169,31 @@ fetch('photos.json?v=4', { cache: 'no-cache' }).then(response => {
   document.querySelector('#empty').textContent = 'The collection could not load. Please refresh to try again.';
 });
 
-
 const musicToggle = document.querySelector('#music-toggle');
 const musicPanel = document.querySelector('#music-panel');
 const musicFrame = document.querySelector('#music-frame');
-const list = document.querySelector('#music-list');
-const hint = document.querySelector('#music-hint');
-const link = document.querySelector('#music-link');
-const defaults = [
-  {id:'TGgcC5xg9YI',title:'See You Again',artist:'Tyler, The Creator · Kali Uchis'},
-  {id:'IpFX2vq8HKw',title:'blue',artist:'yung kai'},
-  {id:'7KIHvuMl4Kk',title:'Golden Brown',artist:'The Stranglers'},
-  {id:'nyuo9-OjNNg',title:'I Wanna Be Yours',artist:'Arctic Monkeys'}
-];
-const validId = id => typeof id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(id);
-function videoId(value) {
-  value = value.trim();
-  if(validId(value)) return value;
-  try {
-    const u = new URL(value);
-    if(!['https:','http:'].includes(u.protocol)) return null;
-    const host = u.hostname.toLowerCase();
-    let id = null;
-    if(host === 'youtu.be') id = u.pathname.split('/')[1];
-    else if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(host)) {
-      id = u.pathname === '/watch' ? u.searchParams.get('v') :
-        /^\/(shorts|embed|live)\//.test(u.pathname) ? u.pathname.split('/')[2] : null;
-    }
-    return validId(id) ? id : null;
-  } catch {return null;}
-}
-const savedTracks = readSaved('since-august-youtube-tracks-v1', []);
-let customTracks = Array.isArray(savedTracks) ? savedTracks.filter(t=>t && validId(t.id) && typeof t.title==='string' && !defaults.some(d=>d.id===t.id)) : [];
-let activeTrack = null;
-function stopMusic() {
-  musicFrame.removeAttribute('src'); musicFrame.hidden = true;
-  activeTrack = null; link.hidden = true;
-  hint.textContent = 'Choose a song to start listening.';
-  renderTracks();
-}
 function setMusicPanel(open) {
-  if(!open) stopMusic();
   musicPanel.hidden = !open;
   musicToggle.setAttribute('aria-expanded', String(open));
-  if(open) document.querySelector('#music-close').focus();
+  if (open) document.querySelector('#music-close').focus();
   else musicToggle.focus();
 }
-function playTrack(t) {
-  activeTrack = t.id;
-  musicFrame.title = t.title + ' — YouTube player';
+musicToggle.addEventListener('click', () => setMusicPanel(musicPanel.hidden));
+document.querySelector('#music-close').addEventListener('click', () => setMusicPanel(false));
+musicPanel.addEventListener('keydown', event => { if(event.key === 'Escape') setMusicPanel(false); });
+document.querySelectorAll('[data-track]').forEach(button => button.addEventListener('click', () => {
+  musicFrame.src = 'https://open.spotify.com/embed/track/' + button.dataset.track + '?theme=0';
+  musicFrame.title = button.textContent.trim() + ' — Spotify player';
   musicFrame.hidden = false;
-  musicFrame.src = 'https://www.youtube.com/embed/' + t.id + '?autoplay=1&playsinline=1&controls=1';
-  link.href = 'https://www.youtube.com/watch?v=' + t.id;
+  document.querySelector('#music-hint').hidden = true;
+  const link = document.querySelector('#music-link');
+  link.href = 'https://open.spotify.com/track/' + button.dataset.track;
   link.hidden = false;
-  hint.textContent = 'Now selected: ' + t.title + '. If it does not start, tap Play in the video.';
-  renderTracks();
-}
-function renderTracks() {
-  const filter = document.querySelector('#music-filter').value.trim().toLowerCase();
-  list.replaceChildren();
-  [...defaults,...customTracks].filter(t=>(t.title+' '+(t.artist||'')).toLowerCase().includes(filter)).forEach(t=>{
-    const row=document.createElement('div');row.className='soundtrack-row';
-    const b=document.createElement('button');b.type='button';b.className='soundtrack-song';
-    b.setAttribute('aria-pressed',String(activeTrack===t.id));
-    b.textContent=(activeTrack===t.id?'♫  ':'▶  ')+t.title;
-    const artist=document.createElement('small');artist.textContent=t.artist||'Added by us';b.append(artist);
-    b.addEventListener('click',()=>playTrack(t));row.append(b);
-    if(!defaults.some(d=>d.id===t.id)){
-      const del=document.createElement('button');del.type='button';del.className='soundtrack-remove';
-      del.textContent='×';del.setAttribute('aria-label','Remove '+t.title);
-      del.addEventListener('click',()=>{
-        customTracks=customTracks.filter(x=>x.id!==t.id);
-        remember('since-august-youtube-tracks-v1',customTracks);
-        if(activeTrack===t.id)stopMusic();else renderTracks();
-      });row.append(del);
-    }
-    list.append(row);
-  });
-  if(!list.children.length){const p=document.createElement('p');p.textContent='No saved songs match. Try searching YouTube below.';list.append(p);}
-}
-musicToggle.addEventListener('click',()=>setMusicPanel(musicPanel.hidden));
-document.querySelector('#music-close').addEventListener('click',()=>setMusicPanel(false));
-musicPanel.addEventListener('keydown',e=>{if(e.key==='Escape')setMusicPanel(false);});
-document.querySelector('#music-stop').addEventListener('click',stopMusic);
-document.querySelector('#music-filter').addEventListener('input',renderTracks);
-document.querySelector('#music-search').addEventListener('submit',e=>{
-  e.preventDefault();
-  const q=document.querySelector('#music-query').value.trim();
-  if(q)window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener,noreferrer');
+  document.querySelectorAll('[data-track]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+}));
+document.querySelector('#music-stop').addEventListener('click', () => {
+  musicFrame.removeAttribute('src'); musicFrame.hidden = true;
+  document.querySelector('#music-hint').hidden = false;
+  document.querySelector('#music-link').hidden = true;
+  document.querySelectorAll('[data-track]').forEach(item => item.setAttribute('aria-pressed', 'false'));
 });
-document.querySelector('#music-add').addEventListener('submit',e=>{
-  e.preventDefault();
-  const id=videoId(document.querySelector('#music-url').value);
-  const title=document.querySelector('#music-name').value.trim();
-  const status=document.querySelector('#music-status');
-  if(!id||!title){status.textContent='Please enter a song name and a valid YouTube video link.';return;}
-  if([...defaults,...customTracks].some(t=>t.id===id)){status.textContent='That song is already in our collection.';return;}
-  customTracks.push({id,title,artist:'Added by us'});
-  remember('since-august-youtube-tracks-v1',customTracks);
-  e.target.reset();document.querySelector('#music-filter').value='';
-  status.textContent='Added to our soundtrack ♡';renderTracks();
-});
-// Stop playback if the player becomes hidden by a full-screen gallery dialog or the page is backgrounded.
-new MutationObserver(()=>{if(viewer.open && activeTrack)stopMusic();}).observe(viewer,{attributes:true,attributeFilter:['open']});
-document.addEventListener('visibilitychange',()=>{if(document.hidden && activeTrack)stopMusic();});
-if('IntersectionObserver' in window) {
-  new IntersectionObserver(entries=>{if(activeTrack && entries[0].intersectionRatio<0.5)stopMusic();},{threshold:[0,0.5,1]}).observe(musicFrame);
-}
-renderTracks();
