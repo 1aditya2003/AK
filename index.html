@@ -1,50 +1,13 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1019">
-  <title>Our Magical Garden</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(ellipse at 50% 80%, #342329, #0b1019 75%);
-      color: #fff8f3;
-      font-family: system-ui, sans-serif;
-    }
-    main {
-      width: min(100%, 42rem);
-      padding: 2rem 1.25rem;
-      text-align: center;
-    }
-    .flower { font-size: 3rem; }
-    h1 {
-      margin: 1rem 0 2rem;
-      font: 400 clamp(2.5rem, 9vw, 4.75rem) / 1.08 Georgia, serif;
-    }
-    a {
-      display: inline-block;
-      padding: .9rem 1.5rem;
-      border-radius: 999px;
-      background: #ff95be;
-      color: #281522;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    a:hover { background: #ffc1d8; }
-    a:focus-visible { outline: 2px solid #fff8f3; outline-offset: 5px; }
-  </style>
-</head>
-<body>
-  <main>
-    <div class="flower" aria-hidden="true">🌷</div>
-    <h1>Our Magical Garden</h1>
-    <a href="./garden.html">Enter the garden</a>
-  </main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#382534"><title>Since August · Our little collection</title><link rel="stylesheet" href="gallery.css?v=2"><script src="gallery.js?v=2" defer></script></head>
+<body><header><a class="brand" href="#home">Since August<small>OUR LITTLE COLLECTION</small></a><nav><a href="#chapters">Chapters</a><a href="#collection">All memories</a><button id="nav-favourites">Favourites ♡</button></nav></header>
+<main><section class="hero" id="home"><div><p class="eyebrow">FOR ALL OUR DAYS</p><h1>Somewhere<br>between<br><em>you & me.</em></h1><p class="intro">The places. The faces. The wonderfully ordinary days.<br>A little place to come back to us.</p><a class="button" href="#collection">Open our collection</a><button class="text-button" id="random">Take me back ↗</button><p class="handwritten">A little upside down. A lot like us.</p></div><figure class="cover"><img src="photos/IMG_1559.jpg" alt="Together in the colourful Paradox Museum staircase illusion" fetchpriority="high"><figcaption>a day at Paradox Museum <span>♡</span></figcaption></figure><span class="flower" aria-hidden="true">✿</span></section>
+<section id="chapters" class="section"><div class="section-heading"><div><p class="eyebrow">LITTLE DAYS, WHOLE STORIES</p><h2>Our chapters</h2></div><p>Pick a day. Stay a while.</p></div><div class="chapters">
+<button class="chapter" data-chapter="By the sea"><img src="photos/IMG_1503.jpg" loading="lazy" alt="Holding a koala plush"><span>By the sea<small>Evening light & a little company</small></span></button>
+<button class="chapter" data-chapter="A little upside down"><img src="photos/IMG_1559.jpg" loading="lazy" alt="Together in the staircase illusion"><span>A little upside down<small>Our Paradox Museum day</small></span></button>
+<button class="chapter" data-chapter="Everyday us"><img src="photos/IMG_1578.jpg" loading="lazy" alt="Matching maroon outfits"><span>Everyday us<small>Outings, selfies & everything between</small></span></button>
+<button class="chapter" data-chapter="Those faces"><img src="photos/IMG_1938.jpg" loading="lazy" alt="Making faces in orange and blue jackets"><span>Those faces<small>One more photo. Obviously.</small></span></button></div></section>
+<section class="sea-story section" aria-labelledby="sea-title"><figure><img src="photos/IMG_1491.jpg" alt="An evening by the sea link" loading="lazy"><figcaption>the sea, the evening, you.</figcaption></figure><div><p class="eyebrow">BACK TO THE BEGINNING</p><h2 id="sea-title">Some evenings<br><em>stay with you.</em></h2><p>Our collection begins here. A little sea breeze, a little evening light, and a moment worth keeping.</p><button class="button chapter-link" data-chapter="By the sea">Revisit the sea</button><span class="sea-flower" aria-hidden="true">✾</span></div></section>
+<section id="collection" class="section"><div class="section-heading"><div><p class="eyebrow">KEPT HERE, FOR US</p><h2>The collection</h2></div><p id="count" role="status"></p></div><div class="filters"><select id="chapter-filter" aria-label="Choose a chapter"><option value="all">All chapters</option><option>By the sea</option><option>A little upside down</option><option>Everyday us</option><option>Those faces</option></select><button id="favourites-filter" aria-pressed="false">♡ Favourites</button><span>A whole lot of us.</span></div><div id="grid" class="photo-grid"></div><p id="empty" hidden>Tap the heart on a photo to keep it in your favourites.</p><nav id="pagination" aria-label="Gallery pages"></nav></section>
+<section class="closing"><span aria-hidden="true">✿</span><h2>And all the days<br><em>still to come.</em></h2><p>There’s always room for one more memory.</p><a href="garden.html">Visit our little garden</a></section></main><footer><span>Since August</span><a href="#home">Back to the beginning</a></footer>
+<dialog id="viewer" aria-label="Memory viewer"><div class="toolbar"><span id="position"></span><button id="save-photo" aria-pressed="false">♡ Save</button><button id="close" aria-label="Close photo">✕</button></div><div class="stage"><button id="prev-photo" aria-label="Previous photo">‹</button><img id="full-photo" alt=""><button id="next-photo" aria-label="Next photo">›</button></div><div class="caption"><p id="caption"></p><small id="photo-chapter"></small></div></dialog></body></html>
