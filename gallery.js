@@ -273,4 +273,7 @@ document.querySelector('#music-add').addEventListener('submit',e=>{
 // Stop playback if the player becomes hidden by a full-screen gallery dialog or the page is backgrounded.
 new MutationObserver(()=>{if(viewer.open && activeTrack)stopMusic();}).observe(viewer,{attributes:true,attributeFilter:['open']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden && activeTrack)stopMusic();});
+if('IntersectionObserver' in window) {
+  new IntersectionObserver(entries=>{if(activeTrack && entries[0].intersectionRatio<0.5)stopMusic();},{threshold:[0,0.5,1]}).observe(musicFrame);
+}
 renderTracks();
