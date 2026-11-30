@@ -161,7 +161,7 @@ document.querySelectorAll('[data-chapter]').forEach(button => button.addEventLis
   setFavourites(false);
   document.querySelector('#collection').scrollIntoView();
 }));
-fetch('photos.json').then(response => {
+fetch('photos.json?v=4', { cache: 'no-cache' }).then(response => {
   if (!response.ok) throw new Error('Could not load collection');
   return response.json();
 }).then(data => { photos = data; render(); }).catch(() => {
