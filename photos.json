@@ -1,5 +1,10 @@
 [
   {
+    "id": "IMG_1488",
+    "src": "photos/IMG_1488.jpg",
+    "chapter": "By the sea"
+  },
+  {
     "id": "IMG_1491",
     "src": "photos/IMG_1491.jpg",
     "chapter": "By the sea",
@@ -56,6 +61,11 @@
     "height": 1152
   },
   {
+    "id": "IMG_1608",
+    "src": "photos/IMG_1608.jpg",
+    "chapter": "Everyday us"
+  },
+  {
     "id": "IMG_1616",
     "src": "photos/IMG_1616.jpg",
     "chapter": "Everyday us",
@@ -89,6 +99,16 @@
     "chapter": "Everyday us",
     "width": 1152,
     "height": 1536
+  },
+  {
+    "id": "IMG_1736",
+    "src": "photos/IMG_1736.jpg",
+    "chapter": "Everyday us"
+  },
+  {
+    "id": "IMG_1765",
+    "src": "photos/IMG_1765.jpg",
+    "chapter": "Everyday us"
   },
   {
     "id": "IMG_1813",
@@ -147,6 +167,11 @@
     "height": 1536
   },
   {
+    "id": "IMG_1890",
+    "src": "photos/IMG_1890.jpg",
+    "chapter": "Everyday us"
+  },
+  {
     "id": "IMG_1918",
     "src": "photos/IMG_1918.jpg",
     "chapter": "Everyday us",
@@ -166,6 +191,16 @@
     "chapter": "Everyday us",
     "width": 1152,
     "height": 1536
+  },
+  {
+    "id": "BD6E1454-1834-43D2-BA84-A2301667485D",
+    "src": "photos/BD6E1454-1834-43D2-BA84-A2301667485D.jpg",
+    "chapter": "Everyday us"
+  },
+  {
+    "id": "182E759C-33B5-488A-9B37-F67A8F314595",
+    "src": "photos/182E759C-33B5-488A-9B37-F67A8F314595.jpg",
+    "chapter": "Everyday us"
   },
   {
     "id": "IMG_1937",
@@ -194,5 +229,10 @@
     "chapter": "Those faces",
     "width": 1200,
     "height": 1600
+  },
+  {
+    "id": "IMG_1951",
+    "src": "photos/IMG_1951.jpg",
+    "chapter": "Those faces"
   }
 ]

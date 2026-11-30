@@ -1,4 +1,13 @@
 const captions = {
+  "IMG_1488": "Us, by the sea",
+  "IMG_1608": "A flower for you",
+  "IMG_1736": "A little feline company",
+  "IMG_1765": "Just one more selfie",
+  "IMG_1890": "Caught on camera",
+  "IMG_1951": "Cold hands, warm company",
+  "BD6E1454-1834-43D2-BA84-A2301667485D": "A different angle",
+  "182E759C-33B5-488A-9B37-F67A8F314595": "A little blurry, a lot of us",
+
   IMG_1491: 'Where we begin', IMG_1503: 'Room for one more', IMG_1536: 'Spotted together',
   IMG_1548: 'Two halves', IMG_1553: 'A different perspective', IMG_1559: 'A little upside down',
   IMG_1563: 'Pieces of us', IMG_1578: 'Matching moods', IMG_1616: 'After dark',
@@ -39,7 +48,7 @@ function render() {
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
   page = Math.max(1, Math.min(page, pages));
   remember('since-august-page', page);
-  document.querySelector('#count').textContent = matches.length + ' memories';
+  document.querySelector('#count').textContent = matches.length + (matches.length === 1 ? ' memory' : ' memories');
   document.querySelector('#empty').hidden = matches.length !== 0;
   grid.replaceChildren();
   matches.slice((page - 1) * pageSize, page * pageSize).forEach((photo, index) => {
@@ -158,4 +167,33 @@ fetch('photos.json').then(response => {
 }).then(data => { photos = data; render(); }).catch(() => {
   document.querySelector('#empty').hidden = false;
   document.querySelector('#empty').textContent = 'The collection could not load. Please refresh to try again.';
+});
+
+const musicToggle = document.querySelector('#music-toggle');
+const musicPanel = document.querySelector('#music-panel');
+const musicFrame = document.querySelector('#music-frame');
+function setMusicPanel(open) {
+  musicPanel.hidden = !open;
+  musicToggle.setAttribute('aria-expanded', String(open));
+  if (open) document.querySelector('#music-close').focus();
+  else musicToggle.focus();
+}
+musicToggle.addEventListener('click', () => setMusicPanel(musicPanel.hidden));
+document.querySelector('#music-close').addEventListener('click', () => setMusicPanel(false));
+musicPanel.addEventListener('keydown', event => { if(event.key === 'Escape') setMusicPanel(false); });
+document.querySelectorAll('[data-track]').forEach(button => button.addEventListener('click', () => {
+  musicFrame.src = 'https://open.spotify.com/embed/track/' + button.dataset.track + '?theme=0';
+  musicFrame.title = button.textContent.trim() + ' — Spotify player';
+  musicFrame.hidden = false;
+  document.querySelector('#music-hint').hidden = true;
+  const link = document.querySelector('#music-link');
+  link.href = 'https://open.spotify.com/track/' + button.dataset.track;
+  link.hidden = false;
+  document.querySelectorAll('[data-track]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+}));
+document.querySelector('#music-stop').addEventListener('click', () => {
+  musicFrame.removeAttribute('src'); musicFrame.hidden = true;
+  document.querySelector('#music-hint').hidden = false;
+  document.querySelector('#music-link').hidden = true;
+  document.querySelectorAll('[data-track]').forEach(item => item.setAttribute('aria-pressed', 'false'));
 });

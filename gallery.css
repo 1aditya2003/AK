@@ -38,3 +38,8 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding
   .sea-story h2 { font-size: 48px; }
   .sea-flower { display: none; }
 }
+
+#music-toggle{position:fixed;bottom:18px;right:20px;z-index:20;background:var(--ink);color:var(--paper);border:1px solid #e1bdc6;padding:12px 20px;border-radius:30px;box-shadow:0 5px 25px #38253430}
+#music-panel{position:fixed;bottom:80px;right:20px;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 110px);overflow:auto;z-index:21;padding:22px;background:#fffcf7;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 70px #38253440}
+.music-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.music-heading h2{font:36px/1.1 var(--serif);margin:8px 0 20px}.music-heading .eyebrow{font-size:9px}.music-heading button{border:0;background:none;font-size:28px;min-width:44px;min-height:44px}.song-list{display:grid;gap:7px;margin-bottom:15px}.song-list button{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px}.song-list button small{display:block;font-size:11px;color:var(--muted)}.song-list button[aria-pressed=true]{border-color:var(--rose);background:#f2dfe4}.music-note,#music-hint{font-size:12px;color:var(--muted)}#music-frame{border:0;border-radius:12px}.music-actions{display:flex;justify-content:space-between;gap:10px;font-size:12px}.music-actions button{border:0;background:none;text-decoration:underline}.music-actions a{color:var(--rose)}footer{padding-bottom:90px}
+@media(max-width:520px){#music-panel{right:12px;padding:16px}#music-toggle{right:12px;bottom:12px}.photo-open img{object-fit:contain;background:#eee6df}}
